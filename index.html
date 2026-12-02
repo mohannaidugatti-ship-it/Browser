@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEARCH HUB</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:14px;
+ background:#071321;color:white;
+ font-family:Arial,sans-serif;
+}
+h2{text-align:center;color:#00e5ff;margin:12px 0 25px}
+h3{color:#00e5ff}
+.card{
+ background:#12263a;border:1px solid #24445e;
+ border-radius:12px;padding:14px;margin-bottom:12px;
+}
+button{
+ width:100%;padding:13px 8px;margin:5px 0;
+ border:0;border-radius:8px;
+ background:#00bcd4;color:#00131d;
+ font-size:14px;font-weight:bold;
+}
+input{
+ width:100%;padding:13px;margin:8px 0;
+ border-radius:8px;border:1px solid #00bcd4;
+ background:#071321;color:white;font-size:16px;
+}
+.row{display:flex;gap:8px}
+.row button{flex:1}
+.secondary{background:#203b52;color:white}
+.hidden{display:none}
+#status{text-align:center;color:#00e5ff;font-size:12px}
+.historyItem{
+ background:#203b52;color:white;
+ text-align:left;font-weight:normal;
+}
+</style>
+</head>
+<body>
+
+<h2>🔎 SEARCH HUB</h2>
+
+<!-- MAIN MENU -->
+<div id="home">
+ <div class="card">
+  <button onclick="openEngine('google')">🌐 GOOGLE SEARCH</button>
+  <button onclick="openEngine('duck')">🦆 DUCKDUCKGO SEARCH</button>
+  <button onclick="openEngine('image')">🖼 IMAGE & GIF SEARCH</button>
+ </div>
+</div>
+
+<!-- SEARCH SCREEN -->
+<div id="searchPage" class="hidden">
+ <div class="card">
+  <h3 id="heading">SEARCH</h3>
+
+  <input id="query" placeholder="Type your search..." autocomplete="off">
+
+  <button onclick="searchNow()">SEARCH</button>
+
+  <div class="row">
+   <button class="secondary" onclick="goBack()">← BACK</button>
+   <button class="secondary" onclick="clearHistory()">CLEAR HISTORY</button>
+  </div>
+
+  <button id="incognitoBtn" class="secondary" onclick="toggleIncognito()">
+   INCOGNITO: OFF
+  </button>
+
+  <p id="status">History ON</p>
+ </div>
+
+ <div class="card">
+  <h3>SEARCH HISTORY</h3>
+  <div id="history"></div>
+ </div>
+</div>
+
+<script>
+let engine="google";
+let incognito=false;
+
+const titles={
+ google:"GOOGLE SEARCH",
+ duck:"DUCKDUCKGO SEARCH",
+ image:"IMAGE & GIF SEARCH"
+};
+
+function historyKey(){
+ return "searchHub_"+engine;
+}
+
+function openEngine(type){
+ engine=type;
+ incognito=false;
+
+ document.getElementById("home").classList.add("hidden");
+ document.getElementById("searchPage").classList.remove("hidden");
+
+ document.getElementById("heading").innerText=titles[engine];
+ document.getElementById("query").value="";
+ document.getElementById("incognitoBtn").innerText="INCOGNITO: OFF";
+ document.getElementById("status").innerText="History ON";
+
+ showHistory();
+}
+
+function goBack(){
+ document.getElementById("searchPage").classList.add("hidden");
+ document.getElementById("home").classList.remove("hidden");
+ document.getElementById("query").value="";
+}
+
+function toggleIncognito(){
+ incognito=!incognito;
+ document.getElementById("incognitoBtn").innerText=
+  "INCOGNITO: "+(incognito?"ON":"OFF");
+ document.getElementById("status").innerText=
+  incognito?"Incognito ON - History not saved":"History ON";
+}
+
+function searchNow(){
+ let q=document.getElementById("query").value.trim();
+ if(!q)return;
+
+ if(!incognito){
+  let h=JSON.parse(localStorage.getItem(historyKey())||"[]");
+  h.unshift(q);
+  h=h.slice(0,30);
+  localStorage.setItem(historyKey(),JSON.stringify(h));
+ }
+
+ showHistory();
+
+ let url="";
+
+ if(engine==="google"){
+  url="https://www.google.com/search?q="+encodeURIComponent(q);
+ }
+ else if(engine==="duck"){
+  url="https://duckduckgo.com/?q="+encodeURIComponent(q);
+ }
+ else{
+  url="https://www.google.com/search?tbm=isch&q="+encodeURIComponent(q);
+ }
+
+ window.location.href=url;
+}
+
+function clearHistory(){
+ if(confirm("Clear this search engine history?")){
+  localStorage.removeItem(historyKey());
+  showHistory();
+ }
+}
+
+function showHistory(){
+ let h=JSON.parse(localStorage.getItem(historyKey())||"[]");
+ let box=document.getElementById("history");
+ box.innerHTML="";
+
+ if(h.length===0){
+  box.innerHTML="<p style='color:#9bb2c5'>No search history</p>";
+  return;
+ }
+
+ h.forEach(q=>{
+  let b=document.createElement("button");
+  b.className="historyItem";
+  b.innerText=q;
+  b.onclick=()=>{
+   document.getElementById("query").value=q;
+  };
+  box.appendChild(b);
+ });
+}
+</script>
+
+</body>
+</html>
