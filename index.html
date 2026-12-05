@@ -37,6 +37,10 @@ input{
  background:#203b52;color:white;
  text-align:left;font-weight:normal;
 }
+.voiceBtn{
+ background:#16a34a;color:white;
+ font-size:18px;padding:20px;
+}
 </style>
 </head>
 <body>
@@ -49,6 +53,7 @@ input{
   <button onclick="openEngine('google')">🌐 GOOGLE SEARCH</button>
   <button onclick="openEngine('duck')">🦆 DUCKDUCKGO SEARCH</button>
   <button onclick="openEngine('image')">🖼 IMAGE & GIF SEARCH</button>
+  <button onclick="openVoice()">🎙 GOOGLE VOICE SEARCH</button>
  </div>
 </div>
 
@@ -79,9 +84,37 @@ input{
  </div>
 </div>
 
+<!-- VOICE SEARCH SCREEN -->
+<div id="voicePage" class="hidden">
+ <div class="card">
+  <h3 style="text-align:center">GOOGLE VOICE MINI</h3>
+
+  <button class="voiceBtn" onclick="startVoice()">
+   🎙 TALK NOW
+  </button>
+
+  <p id="voiceStatus" style="text-align:center;color:#00e5ff">
+   Press TALK and speak
+  </p>
+
+  <input id="voiceQuery" placeholder="Your voice text appears here..." autocomplete="off">
+
+  <button onclick="voiceSearch()">🔎 SEARCH GOOGLE</button>
+
+  <div class="row">
+   <button class="secondary" onclick="setLanguage('te-IN')">తెలుగు</button>
+   <button class="secondary" onclick="setLanguage('en-IN')">ENGLISH</button>
+  </div>
+
+  <button class="secondary" onclick="goVoiceBack()">← BACK</button>
+ </div>
+</div>
+
 <script>
 let engine="google";
 let incognito=false;
+let recognition=null;
+let voiceLanguage="te-IN";
 
 const titles={
  google:"GOOGLE SEARCH",
@@ -98,6 +131,7 @@ function openEngine(type){
  incognito=false;
 
  document.getElementById("home").classList.add("hidden");
+ document.getElementById("voicePage").classList.add("hidden");
  document.getElementById("searchPage").classList.remove("hidden");
 
  document.getElementById("heading").innerText=titles[engine];
@@ -176,6 +210,86 @@ function showHistory(){
   };
   box.appendChild(b);
  });
+}
+
+/* GOOGLE VOICE MINI */
+
+function openVoice(){
+ document.getElementById("home").classList.add("hidden");
+ document.getElementById("searchPage").classList.add("hidden");
+ document.getElementById("voicePage").classList.remove("hidden");
+ document.getElementById("voiceQuery").value="";
+ document.getElementById("voiceStatus").innerText="Press TALK and speak";
+}
+
+function goVoiceBack(){
+ if(recognition){
+  try{recognition.stop()}catch(e){}
+ }
+ document.getElementById("voicePage").classList.add("hidden");
+ document.getElementById("home").classList.remove("hidden");
+}
+
+function setLanguage(lang){
+ voiceLanguage=lang;
+ document.getElementById("voiceStatus").innerText=
+ lang==="te-IN"?"తెలుగు ఎంచుకున్నారు":"English selected";
+}
+
+function startVoice(){
+ const SpeechRecognition=
+ window.SpeechRecognition||window.webkitSpeechRecognition;
+
+ if(!SpeechRecognition){
+  document.getElementById("voiceStatus").innerText=
+  "Voice not supported in this browser";
+  return;
+ }
+
+ try{
+  recognition=new SpeechRecognition();
+  recognition.lang=voiceLanguage;
+  recognition.continuous=false;
+  recognition.interimResults=true;
+
+  recognition.onstart=function(){
+   document.getElementById("voiceStatus").innerText="🎙 Listening...";
+  };
+
+  recognition.onresult=function(event){
+   let text="";
+   for(let i=0;i<event.results.length;i++){
+    text+=event.results[i][0].transcript;
+   }
+   document.getElementById("voiceQuery").value=text;
+  };
+
+  recognition.onerror=function(event){
+   document.getElementById("voiceStatus").innerText=
+   "Microphone error: "+event.error;
+  };
+
+  recognition.onend=function(){
+   if(document.getElementById("voiceQuery").value.trim()){
+    document.getElementById("voiceStatus").innerText="Voice captured!";
+   }else{
+    document.getElementById("voiceStatus").innerText="Press TALK and try again";
+   }
+  };
+
+  recognition.start();
+ }catch(e){
+  document.getElementById("voiceStatus").innerText=
+  "Could not start microphone";
+ }
+}
+
+function voiceSearch(){
+ let q=document.getElementById("voiceQuery").value.trim();
+ if(!q)return;
+
+ window.location.href=
+ "https://www.google.com/search?q="+encodeURIComponent(q);
 }
 </script>
 
