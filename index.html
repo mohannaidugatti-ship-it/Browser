@@ -9,54 +9,32 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- padding:12px;
- background:#071321;
- color:white;
- font-family:Arial,sans-serif;
- text-align:center;
+ margin:0;padding:12px;
+ background:#071321;color:white;
+ font-family:Arial,sans-serif;text-align:center;
 }
-h2{
- color:#00d9ff;
- margin:12px 0 22px;
-}
+h2{color:#00d9ff;margin:15px 0 25px}
 button{
- width:100%;
- padding:15px 8px;
- margin:7px 0;
- border:1px solid #00cfff;
- border-radius:9px;
- background:#102b40;
- color:white;
- font-size:17px;
- font-weight:bold;
+ width:100%;padding:15px 8px;margin:7px 0;
+ border:1px solid #00cfff;border-radius:9px;
+ background:#102b40;color:white;
+ font-size:16px;font-weight:bold;
 }
 button:active{background:#087b9c}
 input{
- width:100%;
- padding:13px;
- margin:8px 0;
- border-radius:7px;
- border:1px solid #00cfff;
- background:#fff;
- color:#111;
+ width:100%;padding:13px;margin:8px 0;
+ border-radius:7px;border:1px solid #00cfff;
  font-size:16px;
 }
 .page{display:none}
 .page.active{display:block}
-.small{
- font-size:12px;
- color:#aaa;
- margin:12px 0;
-}
-.frame{
- width:100%;
- height:65vh;
- border:1px solid #345;
- border-radius:7px;
- background:white;
-}
 .back{background:#343e4b;border-color:#777}
+.delete{background:#57252b;border-color:#ff7777}
+.frame{
+ width:100%;height:60vh;
+ border:1px solid #345;background:white;
+}
+.small{font-size:12px;color:#aaa;margin:12px 0}
 </style>
 </head>
 
@@ -67,15 +45,21 @@ input{
 <div id="home" class="page active">
  <button onclick="openBrowser()">BROWSER</button>
  <button onclick="openImages()">IMAGE SEARCH</button>
- <button onclick="deleteHistory()">DELETE HISTORY</button>
 </div>
 
 <div id="browser" class="page">
  <button class="back" onclick="home()">BACK</button>
+
  <input id="webq" placeholder="Search the web">
  <button onclick="searchWeb()">SEARCH</button>
+
  <iframe id="webframe" class="frame"
   referrerpolicy="no-referrer"></iframe>
+
+ <button class="delete" onclick="deleteBrowser()">
+ DELETE BROWSER HISTORY
+ </button>
+
  <p class="small">DuckDuckGo Browser</p>
 </div>
 
@@ -88,9 +72,9 @@ input{
  <button onclick="imageSearch('bing')">BING IMAGES</button>
  <button onclick="imageSearch('duck')">DUCKDUCKGO IMAGES</button>
 
- <p class="small">
- Image search opens the selected search website.
- </p>
+ <button class="delete" onclick="deleteImages()">
+ DELETE IMAGE HISTORY
+ </button>
 </div>
 
 <script>
@@ -106,50 +90,46 @@ function home(){
  show('home');
 }
 
-function openBrowser(){
- show('browser');
-}
+function openBrowser(){show('browser')}
+function openImages(){show('images')}
 
 function searchWeb(){
  let q=document.getElementById('webq').value.trim();
  if(!q)return;
+
  document.getElementById('webframe').src=
  'https://duckduckgo.com/?q='+encodeURIComponent(q);
 }
 
-function openImages(){
- show('images');
-}
-
 function imageSearch(site){
  let q=document.getElementById('imgq').value.trim();
- if(!q){
-  alert('Enter image name');
-  return;
- }
+ if(!q){alert('Enter image name');return;}
 
  let url='';
 
- if(site==='google'){
+ if(site==='google')
   url='https://www.google.com/search?tbm=isch&q='+encodeURIComponent(q);
- }
- if(site==='bing'){
+
+ if(site==='bing')
   url='https://www.bing.com/images/search?q='+encodeURIComponent(q);
- }
- if(site==='duck'){
+
+ if(site==='duck')
   url='https://duckduckgo.com/?q='+encodeURIComponent(q)+'&iax=images&ia=images';
- }
 
  window.open(url,'_blank');
 }
 
-function deleteHistory(){
- localStorage.clear();
+function deleteBrowser(){
  document.getElementById('webq').value='';
- document.getElementById('imgq').value='';
  document.getElementById('webframe').src='about:blank';
- alert('App data cleared');
- show('home');
+ localStorage.removeItem('browserHistory');
+ alert('Browser app data cleared');
+}
+
+function deleteImages(){
+ document.getElementById('imgq').value='';
+ localStorage.removeItem('imageHistory');
+ alert('Image search app data cleared');
 }
 </script>
 
