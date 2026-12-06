@@ -1,115 +1,275 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SEARCH HUB</title>
+
 <style>
-*{box-sizing:border-box}
+*{
+ box-sizing:border-box;
+}
+
 body{
- margin:0;padding:12px;background:#071321;
- color:white;font-family:Arial,sans-serif;text-align:center;
+ margin:0;
+ padding:12px;
+ background:#071321;
+ color:white;
+ font-family:Arial,sans-serif;
+ text-align:center;
 }
-h2{color:#00d9ff;margin:15px 0 25px}
+
+h2{
+ color:#00d9ff;
+ font-size:22px;
+ margin:18px 0 28px;
+}
+
+.page{
+ display:none;
+}
+
+.page.active{
+ display:block;
+}
+
 button{
- width:100%;padding:15px 8px;margin:7px 0;
- border:1px solid #00cfff;border-radius:9px;
- background:#102b40;color:white;
- font-size:16px;font-weight:bold;
+ width:100%;
+ padding:15px 6px;
+ margin:7px 0;
+ border:1px solid #00cfff;
+ border-radius:9px;
+ background:#102b40;
+ color:white;
+ font-size:16px;
+ font-weight:bold;
 }
-button:active{background:#087b9c}
+
+button:active{
+ background:#087b9c;
+}
+
 input{
- width:100%;padding:13px;margin:8px 0;
- border-radius:7px;border:1px solid #00cfff;
+ width:100%;
+ padding:13px;
+ margin:9px 0;
+ border-radius:7px;
+ border:1px solid #00cfff;
+ background:white;
+ color:#111;
  font-size:16px;
 }
-.page{display:none}
-.page.active{display:block}
-.back{background:#343e4b;border-color:#777}
-.delete{background:#57252b;border-color:#ff7777}
+
+.back{
+ background:#343e4b;
+ border-color:#777;
+}
+
+.delete{
+ background:#57252b;
+ border-color:#ff7777;
+}
+
+.small{
+ color:#999;
+ font-size:12px;
+ margin-top:18px;
+}
 </style>
 </head>
+
 <body>
 
 <h2>SEARCH HUB</h2>
 
+<!-- MAIN PAGE -->
+
 <div id="home" class="page active">
- <button onclick="show('browser')">BROWSER</button>
- <button onclick="show('images')">IMAGE SEARCH</button>
+
+ <button onclick="showPage('browser')">
+ BROWSER
+ </button>
+
+ <button onclick="showPage('images')">
+ IMAGE SEARCH
+ </button>
+
 </div>
+
+
+<!-- BROWSER PAGE -->
 
 <div id="browser" class="page">
- <button class="back" onclick="show('home')">BACK</button>
 
- <input id="webq" placeholder="Enter search text">
+ <button class="back" onclick="showPage('home')">
+ BACK
+ </button>
 
- <button onclick="searchWeb('google')">GOOGLE SEARCH</button>
- <button onclick="searchWeb('duck')">DUCKDUCKGO SEARCH</button>
+ <input
+  id="webq"
+  type="text"
+  placeholder="Enter search text"
+ >
 
- <button class="delete" onclick="clearBrowser()">DELETE HISTORY</button>
+ <button onclick="browserSearch('google')">
+ GOOGLE SEARCH
+ </button>
+
+ <button onclick="browserSearch('duck')">
+ DUCKDUCKGO SEARCH
+ </button>
+
+ <button class="delete" onclick="clearBrowser()">
+ DELETE HISTORY
+ </button>
+
+ <p class="small">BROWSER SEARCH</p>
+
 </div>
+
+
+<!-- IMAGE SEARCH PAGE -->
 
 <div id="images" class="page">
- <button class="back" onclick="show('home')">BACK</button>
 
- <input id="imgq" placeholder="Search images">
+ <button class="back" onclick="showPage('home')">
+ BACK
+ </button>
 
- <button onclick="imageSearch('google')">GOOGLE IMAGES</button>
- <button onclick="imageSearch('bing')">BING IMAGES</button>
- <button onclick="imageSearch('duck')">DUCKDUCKGO IMAGES</button>
+ <input
+  id="imgq"
+  type="text"
+  placeholder="Search images"
+ >
 
- <button class="delete" onclick="clearImages()">DELETE HISTORY</button>
+ <button onclick="imageSearch('google')">
+ GOOGLE IMAGES
+ </button>
+
+ <button onclick="imageSearch('bing')">
+ BING IMAGES
+ </button>
+
+ <button onclick="imageSearch('duck')">
+ DUCKDUCKGO IMAGES
+ </button>
+
+ <button onclick="imageSearch('reddit')">
+ REDDIT IMAGES
+ </button>
+
+ <button class="delete" onclick="clearImages()">
+ DELETE HISTORY
+ </button>
+
+ <p class="small">IMAGE SEARCH</p>
+
 </div>
 
+
 <script>
-function show(id){
- document.querySelectorAll('.page').forEach(p=>{
-  p.classList.remove('active');
+
+// PAGE NAVIGATION
+
+function showPage(id){
+
+ document.querySelectorAll('.page').forEach(function(page){
+  page.classList.remove('active');
  });
+
  document.getElementById(id).classList.add('active');
+
 }
 
-function searchWeb(site){
+
+// BROWSER SEARCH
+
+function browserSearch(site){
+
  let q=document.getElementById('webq').value.trim();
- if(!q){alert('Enter search text');return;}
 
- let url=site==='google'
- ?'https://www.google.com/search?q='+encodeURIComponent(q)
- :'https://duckduckgo.com/?q='+encodeURIComponent(q);
+ if(!q){
+  alert('Enter search text');
+  return;
+ }
 
- window.open(url,'_blank');
-}
-
-function imageSearch(site){
- let q=document.getElementById('imgq').value.trim();
- if(!q){alert('Enter image name');return;}
-
+ let text=encodeURIComponent(q);
  let url='';
 
- if(site==='google')
- url='https://www.google.com/search?tbm=isch&q='+encodeURIComponent(q);
+ if(site==='google'){
+  url='https://www.google.com/search?q='+text;
+ }
 
- if(site==='bing')
- url='https://www.bing.com/images/search?q='+encodeURIComponent(q);
-
- if(site==='duck')
- url='https://duckduckgo.com/?q='+encodeURIComponent(q)+'&iax=images&ia=images';
+ if(site==='duck'){
+  url='https://duckduckgo.com/?q='+text;
+ }
 
  window.open(url,'_blank');
+
 }
+
+
+// IMAGE SEARCH
+
+function imageSearch(site){
+
+ let q=document.getElementById('imgq').value.trim();
+
+ if(!q){
+  alert('Enter image name');
+  return;
+ }
+
+ let text=encodeURIComponent(q);
+ let url='';
+
+ if(site==='google'){
+  url='https://www.google.com/search?tbm=isch&q='+text;
+ }
+
+ if(site==='bing'){
+  url='https://www.bing.com/images/search?q='+text;
+ }
+
+ if(site==='duck'){
+  url='https://duckduckgo.com/?q='+text+'&iax=images&ia=images';
+ }
+
+ if(site==='reddit'){
+  url='https://www.reddit.com/search/?q='+text+'&type=media';
+ }
+
+ window.open(url,'_blank');
+
+}
+
+
+// CLEAR BROWSER SEARCH
 
 function clearBrowser(){
+
  document.getElementById('webq').value='';
+
  localStorage.removeItem('browserHistory');
- alert('Browser data cleared');
+
+ alert('Browser search data cleared');
+
 }
 
+
+// CLEAR IMAGE SEARCH
+
 function clearImages(){
+
  document.getElementById('imgq').value='';
+
  localStorage.removeItem('imageHistory');
- alert('Image data cleared');
+
+ alert('Image search data cleared');
+
 }
+
 </script>
 
 </body>
