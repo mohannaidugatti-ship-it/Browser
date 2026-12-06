@@ -5,13 +5,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SEARCH HUB</title>
-
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;padding:12px;
- background:#071321;color:white;
- font-family:Arial,sans-serif;text-align:center;
+ margin:0;padding:12px;background:#071321;
+ color:white;font-family:Arial,sans-serif;text-align:center;
 }
 h2{color:#00d9ff;margin:15px 0 25px}
 button{
@@ -32,7 +30,6 @@ input{
 .delete{background:#57252b;border-color:#ff7777}
 </style>
 </head>
-
 <body>
 
 <h2>SEARCH HUB</h2>
@@ -45,12 +42,12 @@ input{
 <div id="browser" class="page">
  <button class="back" onclick="show('home')">BACK</button>
 
- <input id="webq" placeholder="Search the web">
- <button onclick="searchWeb()">SEARCH</button>
+ <input id="webq" placeholder="Enter search text">
 
- <button class="delete" onclick="clearBrowser()">
- CLEAR HISTORY
- </button>
+ <button onclick="searchWeb('google')">GOOGLE SEARCH</button>
+ <button onclick="searchWeb('duck')">DUCKDUCKGO SEARCH</button>
+
+ <button class="delete" onclick="clearBrowser()">DELETE HISTORY</button>
 </div>
 
 <div id="images" class="page">
@@ -62,9 +59,7 @@ input{
  <button onclick="imageSearch('bing')">BING IMAGES</button>
  <button onclick="imageSearch('duck')">DUCKDUCKGO IMAGES</button>
 
- <button class="delete" onclick="clearImages()">
- CLEAR HISTORY
- </button>
+ <button class="delete" onclick="clearImages()">DELETE HISTORY</button>
 </div>
 
 <script>
@@ -75,14 +70,15 @@ function show(id){
  document.getElementById(id).classList.add('active');
 }
 
-function searchWeb(){
+function searchWeb(site){
  let q=document.getElementById('webq').value.trim();
- if(!q)return;
+ if(!q){alert('Enter search text');return;}
 
- window.open(
-  'https://duckduckgo.com/?q='+encodeURIComponent(q),
-  '_blank'
- );
+ let url=site==='google'
+ ?'https://www.google.com/search?q='+encodeURIComponent(q)
+ :'https://duckduckgo.com/?q='+encodeURIComponent(q);
+
+ window.open(url,'_blank');
 }
 
 function imageSearch(site){
@@ -92,13 +88,13 @@ function imageSearch(site){
  let url='';
 
  if(site==='google')
-  url='https://www.google.com/search?tbm=isch&q='+encodeURIComponent(q);
+ url='https://www.google.com/search?tbm=isch&q='+encodeURIComponent(q);
 
  if(site==='bing')
-  url='https://www.bing.com/images/search?q='+encodeURIComponent(q);
+ url='https://www.bing.com/images/search?q='+encodeURIComponent(q);
 
  if(site==='duck')
-  url='https://duckduckgo.com/?q='+encodeURIComponent(q)+'&iax=images&ia=images';
+ url='https://duckduckgo.com/?q='+encodeURIComponent(q)+'&iax=images&ia=images';
 
  window.open(url,'_blank');
 }
@@ -106,13 +102,13 @@ function imageSearch(site){
 function clearBrowser(){
  document.getElementById('webq').value='';
  localStorage.removeItem('browserHistory');
- alert('Browser search cleared');
+ alert('Browser data cleared');
 }
 
 function clearImages(){
  document.getElementById('imgq').value='';
  localStorage.removeItem('imageHistory');
- alert('Image search cleared');
+ alert('Image data cleared');
 }
 </script>
 
