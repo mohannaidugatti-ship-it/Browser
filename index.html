@@ -17,30 +17,21 @@ body{
  background:#071321;
  color:white;
  font-family:Arial,sans-serif;
-}
-
-.page{
- display:none;
- width:100%;
-}
-
-.page.active{
- display:block;
+ text-align:center;
 }
 
 h2{
  color:#00d9ff;
- text-align:center;
- font-size:22px;
- margin:20px 0 30px;
+ font-size:23px;
+ margin:25px 0 35px;
 }
 
 input{
  width:100%;
- padding:15px 12px;
+ padding:15px;
  margin:10px 0;
- border:2px solid #00d9ff;
  border-radius:25px;
+ border:2px solid #00d9ff;
  background:#102b40;
  color:white;
  font-size:17px;
@@ -54,12 +45,12 @@ input::placeholder{
 button{
  width:100%;
  padding:15px 8px;
- margin:8px 0;
+ margin:9px 0;
  border:1px solid #00cfff;
  border-radius:25px;
  background:#102b40;
  color:white;
- font-size:16px;
+ font-size:17px;
  font-weight:bold;
 }
 
@@ -72,53 +63,8 @@ button:active{
  border-color:#ff7777;
 }
 
-.back{
- background:#343e4b;
- border-color:#777;
-}
-
-#results{
- width:100%;
- overflow-wrap:anywhere;
- word-break:break-word;
-}
-
-.result{
- display:block;
- width:100%;
- margin:12px 0;
- padding:12px;
- background:#102b40;
- border-radius:9px;
- border:1px solid #294c63;
- text-decoration:none;
- color:white;
- text-align:left;
- overflow-wrap:anywhere;
-}
-
-.result-title{
- color:#55d9ff;
- font-size:16px;
- font-weight:bold;
- margin-bottom:7px;
-}
-
-.result-url{
- color:#9cbdad;
- font-size:12px;
- margin-bottom:6px;
-}
-
-.result-desc{
- color:#d1dce5;
- font-size:14px;
- line-height:1.5;
-}
-
 .small{
- text-align:center;
- color:#8294a3;
+ color:#999;
  font-size:12px;
  margin-top:25px;
 }
@@ -127,63 +73,31 @@ button:active{
 
 <body>
 
-<!-- HOME PAGE -->
+<h2>BROWSER</h2>
 
-<div id="home" class="page active">
+<!-- SEARCH -->
 
- <h2>BROWSER</h2>
+<input
+ id="searchBox"
+ type="search"
+ placeholder="Search anything..."
+ onkeydown="if(event.key==='Enter') searchNow()"
+>
 
- <input
-  id="searchBox"
-  type="search"
-  placeholder="Search anything..."
-  onkeydown="if(event.key==='Enter') searchNow()"
- >
-
- <button onclick="searchNow()">
+<button onclick="searchNow()">
  SEARCH
- </button>
+</button>
 
- <button class="delete" onclick="clearHistory()">
+<button class="delete" onclick="clearHistory()">
  DELETE HISTORY
- </button>
+</button>
 
- <p class="small">Presented by Ria ❤️</p>
-
-</div>
-
-
-<!-- RESULTS PAGE -->
-
-<div id="resultPage" class="page">
-
- <button class="back" onclick="goBack()">
- BACK
- </button>
-
- <h2>SEARCH RESULTS</h2>
-
- <div id="results"></div>
-
-</div>
+<p class="small">Presented by Ria ❤️</p>
 
 
 <script>
 
-// PAGE CONTROL
-
-function showPage(id){
-
- document.querySelectorAll('.page').forEach(function(p){
-  p.classList.remove('active');
- });
-
- document.getElementById(id).classList.add('active');
-
-}
-
-
-// SEARCH
+// GOOGLE SEARCH
 
 function searchNow(){
 
@@ -195,63 +109,22 @@ function searchNow(){
  }
 
  let url='https://www.google.com/search?q='
-          +encodeURIComponent(q)+'&safe=off';
+         +encodeURIComponent(q)+'&safe=off';
 
- document.getElementById('results').innerHTML=
- `
- <a class="result" href="${url}"
- target="_blank" rel="noopener noreferrer">
-  <div class="result-title">Open Google Search</div>
-  <div class="result-url">google.com</div>
-  <div class="result-desc">
-   View search results for: ${escapeHTML(q)}
-  </div>
- </a>
- `;
-
- showPage('resultPage');
+ window.location.href=url;
 
 }
 
 
-// SAFE TEXT
-
-function escapeHTML(text){
-
- return text.replace(/[&<>"']/g,function(c){
-  return {
-   '&':'&amp;',
-   '<':'&lt;',
-   '>':'&gt;',
-   '"':'&quot;',
-   "'":'&#39;'
-  }[c];
- });
-
-}
-
-
-// BACK
-
-function goBack(){
-
- showPage('home');
-
-}
-
-
-// DELETE HISTORY
+// DELETE SEARCH DATA
 
 function clearHistory(){
 
  document.getElementById('searchBox').value='';
- document.getElementById('results').innerHTML='';
 
  try{
   sessionStorage.clear();
  }catch(e){}
-
- showPage('home');
 
  alert('Search data cleared');
 
