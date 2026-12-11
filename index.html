@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,7 +13,7 @@
 
 body{
  margin:0;
- padding:12px;
+ padding:8px;
  background:#071321;
  color:white;
  font-family:Arial,sans-serif;
@@ -22,19 +22,19 @@ body{
 
 h2{
  color:#00d9ff;
- font-size:23px;
- margin:25px 0 35px;
+ font-size:19px;
+ margin:12px 0 16px;
 }
 
 input{
  width:100%;
- padding:15px;
- margin:10px 0;
- border-radius:25px;
- border:2px solid #00d9ff;
+ padding:11px;
+ margin:6px 0;
+ border-radius:22px;
+ border:1.5px solid #00d9ff;
  background:#102b40;
  color:white;
- font-size:17px;
+ font-size:15px;
  outline:none;
 }
 
@@ -44,13 +44,13 @@ input::placeholder{
 
 button{
  width:100%;
- padding:15px 8px;
- margin:9px 0;
+ padding:10px 8px;
+ margin:5px 0;
  border:1px solid #00cfff;
- border-radius:25px;
+ border-radius:22px;
  background:#102b40;
  color:white;
- font-size:17px;
+ font-size:14px;
  font-weight:bold;
 }
 
@@ -65,8 +65,8 @@ button:active{
 
 .small{
  color:#999;
- font-size:12px;
- margin-top:25px;
+ font-size:10px;
+ margin-top:13px;
 }
 </style>
 </head>
@@ -74,8 +74,6 @@ button:active{
 <body>
 
 <h2>BROWSER</h2>
-
-<!-- SEARCH -->
 
 <input
  id="searchBox"
@@ -94,10 +92,7 @@ button:active{
 
 <p class="small">Presented by Ria ❤️</p>
 
-
 <script>
-
-// GOOGLE SEARCH
 
 function searchNow(){
 
@@ -115,9 +110,6 @@ function searchNow(){
 
 }
 
-
-// DELETE SEARCH DATA
-
 function clearHistory(){
 
  document.getElementById('searchBox').value='';
@@ -134,4 +126,3 @@ function clearHistory(){
 
 </body>
 </html>
-```
