@@ -20,11 +20,23 @@ body{
  text-align:center;
 }
 
-.logo{
- width:65px;
- height:65px;
+.google-g{
+ font-family:Arial,sans-serif;
+ font-size:58px;
+ font-weight:bold;
+ line-height:1;
  margin:12px auto 22px;
- display:block;
+ width:65px;
+ background:conic-gradient(
+  from -45deg,
+  #4285F4 0deg 90deg,
+  #34A853 90deg 180deg,
+  #FBBC05 180deg 270deg,
+  #EA4335 270deg 360deg
+ );
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
 }
 
 input{
@@ -65,15 +77,12 @@ button:active{
  background:#57252b;
  border-color:#ff7777;
 }
-
 </style>
 </head>
 
 <body>
 
-<img class="logo"
-src="https://www.google.com/images/branding/googlelogo/1x/googlelogo_color_272x92dp.png"
-alt="Google">
+<div class="google-g">G</div>
 
 <input
  id="searchBox"
@@ -94,7 +103,9 @@ function searchNow(){
 
  let q=document.getElementById('searchBox').value.trim();
 
- if(!q) return;
+ if(!q){
+  return;
+ }
 
  let url='https://www.google.com/search?q='
          +encodeURIComponent(q);
@@ -112,6 +123,7 @@ function clearHistory(){
  }catch(e){}
 
  alert('History cleared');
+
 }
 
 </script>
