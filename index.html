@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,28 +13,29 @@
 
 body{
  margin:0;
- padding:8px;
+ padding:12px 10px;
  background:#071321;
  color:white;
  font-family:Arial,sans-serif;
  text-align:center;
 }
 
-h2{
- color:#00d9ff;
- font-size:19px;
- margin:12px 0 16px;
+.logo{
+ width:65px;
+ height:65px;
+ margin:12px auto 22px;
+ display:block;
 }
 
 input{
  width:100%;
- padding:11px;
- margin:6px 0;
- border-radius:22px;
+ padding:12px;
+ margin:5px 0 12px;
+ border-radius:20px;
  border:1.5px solid #00d9ff;
  background:#102b40;
  color:white;
- font-size:15px;
+ font-size:17px;
  outline:none;
 }
 
@@ -43,14 +44,13 @@ input::placeholder{
 }
 
 button{
- width:100%;
- padding:10px 8px;
- margin:5px 0;
+ padding:9px 22px;
+ margin:5px auto;
  border:1px solid #00cfff;
- border-radius:22px;
+ border-radius:20px;
  background:#102b40;
  color:white;
- font-size:14px;
+ font-size:15px;
  font-weight:bold;
 }
 
@@ -59,38 +59,34 @@ button:active{
 }
 
 .delete{
+ display:block;
+ width:100%;
+ margin-top:12px;
  background:#57252b;
  border-color:#ff7777;
 }
 
-.small{
- color:#999;
- font-size:10px;
- margin-top:13px;
-}
 </style>
 </head>
 
 <body>
 
-<h2>BROWSER</h2>
+<img class="logo"
+src="https://www.google.com/images/branding/googlelogo/1x/googlelogo_color_272x92dp.png"
+alt="Google">
 
 <input
  id="searchBox"
  type="search"
- placeholder="Search anything..."
+ placeholder="Search here..."
  onkeydown="if(event.key==='Enter') searchNow()"
 >
 
-<button onclick="searchNow()">
- SEARCH
-</button>
+<button onclick="searchNow()">SEARCH</button>
 
 <button class="delete" onclick="clearHistory()">
- DELETE HISTORY
+CLEAR HISTORY
 </button>
-
-<p class="small">Presented by Ria ❤️</p>
 
 <script>
 
@@ -98,16 +94,12 @@ function searchNow(){
 
  let q=document.getElementById('searchBox').value.trim();
 
- if(!q){
-  alert('Enter search text');
-  return;
- }
+ if(!q) return;
 
  let url='https://www.google.com/search?q='
-         +encodeURIComponent(q)+'&safe=off';
+         +encodeURIComponent(q);
 
  window.location.href=url;
-
 }
 
 function clearHistory(){
@@ -116,13 +108,14 @@ function clearHistory(){
 
  try{
   sessionStorage.clear();
+  localStorage.removeItem('searchHistory');
  }catch(e){}
 
- alert('Search data cleared');
-
+ alert('History cleared');
 }
 
 </script>
 
 </body>
 </html>
+```
